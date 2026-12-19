@@ -1,4 +1,4 @@
-<?php // Bagian tabel pengguna, dipakai di index.php dan pengguna.php ?>
+<?php // Bagian tabel pengguna, dipakai di pengguna.php ?>
 <div class="card shadow mb-4">
     <div class="card-header py-3 d-flex justify-content-between align-items-center bg-primary text-white">
         <h6 class="m-0 fw-bold"><i class="fas fa-users me-2"></i>Data Pengguna</h6>

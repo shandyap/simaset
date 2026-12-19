@@ -1,4 +1,4 @@
-<?php // Bagian tabel produk, dipakai di index.php dan produk.php ?>
+<?php // Bagian tabel produk, dipakai di produk.php ?>
 <div class="card shadow mb-4">
     <div class="card-header py-3 d-flex justify-content-between align-items-center bg-success text-white">
         <h6 class="m-0 fw-bold"><i class="fas fa-boxes me-2"></i>Data Produk</h6>
