@@ -23,10 +23,10 @@ function amankan(string|int $teks): string
     return htmlspecialchars((string) $teks, ENT_QUOTES, 'UTF-8');
 }
 
-// Kembali ke halaman utama dengan kode pesan untuk notifikasi SweetAlert2
-function alihkan(string $pesan): never
+// Kembali ke halaman tabel dengan kode pesan untuk notifikasi SweetAlert2
+function alihkan(string $halaman, string $pesan): never
 {
-    header("Location: index.php?pesan=" . urlencode($pesan));
+    header("Location: " . $halaman . "?pesan=" . urlencode($pesan));
     exit();
 }
 

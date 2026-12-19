@@ -4,11 +4,11 @@ require_once 'koneksi.php';
 
 $error = null;
 
-// Ambil data lama berdasarkan ID di URL, kembali ke index jika tidak ditemukan
+// Ambil data lama berdasarkan ID di URL, kembali ke tabel jika tidak ditemukan
 $id = ambilId();
 $data = $id === null ? null : $produk->ambilSatu($id);
 if ($data === null) {
-    alihkan('notfound');
+    alihkan('produk.php', 'notfound');
 }
 
 // Diproses hanya saat formulir dikirim
@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($error === null) {
         try {
             $produk->ubah($id, $data);
-            alihkan('update');
+            alihkan('produk.php', 'update');
         } catch (mysqli_sql_exception $e) {
             $error = pesanKesalahan($e);
         }
@@ -55,7 +55,7 @@ include 'header.php';
                         <input type="number" class="form-control" id="stok" name="stok" value="<?php echo amankan($data['stok']); ?>" max="2147483647" min="0" required>
                     </div>
                     <div class="d-flex justify-content-between">
-                        <a href="index.php" class="btn btn-secondary">Batal</a>
+                        <a href="produk.php" class="btn btn-secondary">Batal</a>
                         <button type="submit" class="btn btn-warning text-white">Update</button>
                     </div>
                 </form>

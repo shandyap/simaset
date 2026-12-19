@@ -4,11 +4,11 @@ require_once 'koneksi.php';
 
 $error = null;
 
-// Ambil data lama berdasarkan ID di URL, kembali ke index jika tidak ditemukan
+// Ambil data lama berdasarkan ID di URL, kembali ke tabel jika tidak ditemukan
 $id = ambilId();
 $data = $id === null ? null : $pengguna->ambilSatu($id);
 if ($data === null) {
-    alihkan('notfound');
+    alihkan('pengguna.php', 'notfound');
 }
 
 // Diproses hanya saat formulir dikirim
@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($error === null) {
         try {
             $pengguna->ubah($id, $data);
-            alihkan('update');
+            alihkan('pengguna.php', 'update');
         } catch (mysqli_sql_exception $e) {
             $error = pesanKesalahan($e);
         }
@@ -50,7 +50,7 @@ include 'header.php';
                         <input type="email" class="form-control" id="email" name="email" value="<?php echo amankan($data['email']); ?>" maxlength="100" required>
                     </div>
                     <div class="d-flex justify-content-between">
-                        <a href="index.php" class="btn btn-secondary">Batal</a>
+                        <a href="pengguna.php" class="btn btn-secondary">Batal</a>
                         <button type="submit" class="btn btn-warning text-white">Update</button>
                     </div>
                 </form>

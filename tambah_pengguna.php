@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($error === null) {
         try {
             $pengguna->tambah($data);
-            alihkan('sukses');
+            alihkan('pengguna.php', 'sukses');
         } catch (mysqli_sql_exception $e) {
             $error = pesanKesalahan($e);
         }
@@ -44,7 +44,7 @@ include 'header.php';
                         <input type="email" class="form-control" id="email" name="email" value="<?php echo amankan($data['email']); ?>" maxlength="100" required>
                     </div>
                     <div class="d-flex justify-content-between">
-                        <a href="index.php" class="btn btn-secondary">Batal</a>
+                        <a href="pengguna.php" class="btn btn-secondary">Batal</a>
                         <button type="submit" class="btn btn-primary">Simpan</button>
                     </div>
                 </form>
